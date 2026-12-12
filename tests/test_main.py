@@ -6,10 +6,10 @@ client= TestClient(app)
 def test_root():
     response=client.get("/")
     assert response.status_code == 200
-    assert response.json() == {"message":"Hello World"}
+    assert response.json() == {"message":"Hello from DevOps!"}
 
 
 def test_health():
     response=client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "healthy and O.K."}
+    assert response.json() == {"status": "ok"}
