@@ -1,0 +1,30 @@
+name: CI
+
+on:
+ pull_request:
+   branches:[main]
+ push:
+   branched:[main]
+
+jobs:
+ tests:
+   runs-on: ubuntu-latest
+   steps:
+      -name: Check out code
+       uses: actions/checkout@v5
+
+      -name: Setup for Python
+       uses: actions/setup-python@v6
+       with:
+         python-version:"3.14"
+
+      -name: Setup for environment
+       run: ./scripts/setup.sh
+
+      -name: Run tests
+       run: |
+          source .venv/bin/activate
+           ./scripts/test.sh
+
+
+
