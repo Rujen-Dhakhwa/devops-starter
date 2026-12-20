@@ -24,7 +24,7 @@ jobs:
       - name: Run tests
         run: |
           source .venv/bin/activate
-           ./scripts/test.sh
+          ./scripts/test.sh
 
 
 
